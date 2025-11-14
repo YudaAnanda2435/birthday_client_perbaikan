@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      background-color: white;
+      color: #1e3799;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 2rem;
+      box-sizing: border-box;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      background: #1e3799;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #0c2461;
+    }
+
+    .gif-container img, .gif-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 15px;
+    }
+
+    .message {
+      font-size: 1.2rem;
+      color: #1e3799; 
+      margin-top: 1rem;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #1e3799;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .letter-container {
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      border: 2px solid #1e3799;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(30, 55, 153, 0.15);
+      max-width: 750px;
+      margin: 2rem auto;
+      color: #1e3799;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-text {
+      white-space: pre-line;
+      text-align: justify;
+    }
+
+    .letter-text span {
+      opacity: 0;
+      animation: fadeInLetter 0.05s forwards;
+    }
+
+    @keyframes fadeInLetter {
+      to { opacity: 1; }
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 2rem;
+      font-weight: 600;
+      color: #1e3799;
+    }
+
+    /* Falling hearts and stars */
+    .falling {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .falling span {
+      position: absolute;
+      top: -10px;
+      animation: fall linear forwards;
+      font-size: 20px;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+    .text, .subtext {
+  color: #1e3799;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Screen 2 -->
+  <div class="screen active" id="screen2">
+    <div class="gif-container" style="width: 250px; height: 250px;">
+      <img src="image/part2.gif" alt="Birthday Cake">
+    </div>
+    <h1 class="title">happy birthday my special person!!!</h1>
+    <p class="message">there's more waiting... click to find out✨🐋</p>
+    <button class="btn" onclick="nextScreen(3)">tap &lt;3</button>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen" id="screen3">
+    <div class="gif-container" style="width: 250px; height: 250px;">
+      <img src="image/part3.gif" alt="Gift GIF">
+    </div>
+    <p class="message">you get more amazing every year. happy birthdayyy 🎂</p>
+    <button class="btn" onclick="nextScreen(4)">open it ❤️</button>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen" id="screen4">
+    <div class="gif-container" style="width: 250px; height: 250px;">
+      <video autoplay muted loop playsinline>
+        <source src="image/part4.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="message">you’re already the birthday boy, did you have to be this good-looking too? not fair.</p>
+    <button class="btn" onclick="nextScreen(5)">❤️</button>
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="screen" id="screen5">
+    <h1 class="title"> last one... maybe </h1>
+    <div class="gif-container" style="width: 250px; height: 250px;">
+      <img src="image/part5.gif" alt="Cute GIF">
+    </div>
+    <p class="message">okay okay last one fr i made something for your bday, read it slowly yaa ☁</p>
+    <button class="btn" onclick="nextScreen(6)">okaay ❤️</button>
+  </div>
+
+  <!-- Screen 6 -->
+  <div class="screen" id="screen6">
+    <div class="gif-container" style="width: 250px; height: 350px;">
+      <img src="photo/foto1.jpg" alt="Photo" style="border-radius: 20px;">
+    </div>
+    <h1 class="title">you deserve all the love in the world today and always. happy birthday, another year olderr🤍</h1>
+    <p class="message">just two outlines, but the warmth says it all.</p>
+    <button class="btn" onclick="nextScreen(7)">open it ❤️</button>
+  </div>
+
+  <!-- Screen 7 -->
+  <div class="screen" id="screen7">
+    <div class="gif-container" style="width: 250px; height: 250px;">
+      <img id="postPhoto" src="" alt="Birthday Photo" style="border-radius: 20px;">
+    </div>
+    <h1 id="postText" class="title"></h1>
+    <p id="postSubtext" class="subtext" style="font-size: 1rem;"></p>
+    <button class="btn" id="nextPhotoBtn">❤️</button>
+  </div>
+
+  <!-- Screen 8 -->
+  <div class="screen" id="screen8">
+    <div class="falling" id="falling"></div>
+    <h1 class="title">it’s your dayy my personal yapperrr!!!🤍</h1>
+    <div class="letter-container">
+      <div class="letter-text" id="letterText"></div>
+      <div class="signature">with love ☁</div>
+    </div>
+    <button class="btn" onclick="repeatFromStart()">🔄 repeat from start ❤️</button>
+  </div>
+
+  <script>
+    let currentScreen = 2;
+    let currentMusic = null;
+    let currentMusicSrc = "";
+    let typingTimeouts = [];
+
+    const musicMap = {
+      2: "musik/slide1-4.mp3",
+      3: "musik/slide1-4.mp3",
+      4: "musik/slide1-4.mp3",
+      5: "musik/slide1-4.mp3",
+      6: "musik/slide1-4.mp3",
+      7: "musik/slide1-4.mp3",
+      8: "musik/slide1-4.mp3"
+    };
+
+    function playMusicForScreen(screenNumber) {
+      const musicSrc = musicMap[screenNumber];
+      if (currentMusic && currentMusicSrc === musicSrc && !currentMusic.paused) return;
+      if (currentMusic && currentMusicSrc !== musicSrc) {
+        currentMusic.pause();
+        currentMusic.currentTime = 0;
+      }
+      if (musicSrc) {
+        currentMusic = new Audio(musicSrc);
+        currentMusic.loop = true;
+        currentMusic.volume = 0.9;
+        currentMusicSrc = musicSrc;
+        currentMusic.play().catch(() => {});
+      }
+    }
+
+    function nextScreen(screenNumber) {
+      document.getElementById(`screen${currentScreen}`).classList.remove('active');
+      document.getElementById(`screen${screenNumber}`).classList.add('active');
+      currentScreen = screenNumber;
+      playMusicForScreen(screenNumber);
+      if (screenNumber === 7) setupPhotoSequence();
+      if (screenNumber === 8) { startTyping(); startFallingLoop(); }
+    }
+
+    function setupPhotoSequence() {
+      const photoElement = document.getElementById('postPhoto');
+      const textElement = document.getElementById('postText');
+      const subtextElement = document.getElementById('postSubtext');
+      const nextBtn = document.getElementById('nextPhotoBtn');
+
+      let photoIndex = 0;
+      const photos = [
+        {
+          src: 'photo/foto2.jpg',
+          text: 'every year, you grow wiser, kinder, and even more amazing. happy birthday againn⭐',
+          subtext: 'just you, being effortlessly my favorite yapperr.'
+        },
+        {
+          src: 'photo/foto3.jpg',
+          text: 'no-one can be ‘you’ to me.',
+          subtext: 'it is your day, my special person. scroll down, i left a little letter for you🍀🍀'
+        }
+      ];
+
+      // tampilkan foto pertama langsung
+      function showPhoto() {
+        photoElement.src = photos[photoIndex].src;
+        textElement.innerHTML = photos[photoIndex].text;
+        subtextElement.innerHTML = photos[photoIndex].subtext;
+      }
+
+      nextBtn.onclick = function() {
+        photoIndex++;
+        if (photoIndex < photos.length) {
+          showPhoto();
+        } else {
+          nextScreen(8);
+        }
+      };
+
+      showPhoto();
+    }
+
+    function startTyping() {
+      const letter = `it's your special dayy, wish u all the bestt yaa. selamat bertumbuh, jauh lebih baik lagii, panjang umur, a wish u on ur birthday, whatever u ask may u receive, whatever u seek may u find, whatever u wish may it be fulfilled on ur birthday and together, i hope u will walk on this journey knowing that u belong, i hope even if things sometime do not go ur way u will stop trying, u will not give up on urself and on ur thoughest days, i hope u will reminding yourself of this word "u deserve better, kamu layak dicintai dan dirayakan dalam hal apapun okayy!!" 
+may Allah grant u what ur heart truly desire, may Allah make everything u want good for u, so that may accept all ur prayers and wishes, aamiin.
+thank u for accepting me into ur life🤍sometimes, yang bisa diandelin hanya kamu sendiri, tapi jangan pernah kamu ngerasa sendiri, if you need someone to talk im here, and always here, i try my best!!
+i’ll always proud of you and always support you🫶🏻 
+you are my yelloww⭐`;
+
+      const letterElement = document.getElementById('letterText');
+      letterElement.innerHTML = "";
+      let index = 0;
+
+      function typeChar() {
+        if (index < letter.length) {
+          const span = document.createElement('span');
+          span.textContent = letter[index];
+          letterElement.appendChild(span);
+          index++;
+          const t = setTimeout(typeChar, 40);
+          typingTimeouts.push(t);
+        }
+      }
+      typeChar();
+    }
+
+    function startFallingLoop() {
+      const container = document.getElementById('falling');
+      const symbols = ['🤍', '⭐', '🐋', '☁', '🩵'];
+      setInterval(() => {
+        const span = document.createElement('span');
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.animationDuration = (5 + Math.random() * 5) + 's';
+        span.style.fontSize = (16 + Math.random() * 14) + 'px';
+        container.appendChild(span);
+        setTimeout(() => span.remove(), 10000);
+      }, 250);
+    }
+
+    function repeatFromStart() {
+      typingTimeouts.forEach(clearTimeout);
+      typingTimeouts = [];
+      document.getElementById(`screen${currentScreen}`).classList.remove('active');
+      document.getElementById('screen2').classList.add('active');
+      currentScreen = 2;
+      document.getElementById('letterText').innerHTML = '';
+      if (currentMusic) {
+        currentMusic.pause();
+        currentMusic.currentTime = 0;
+      }
+      playMusicForScreen(2);
+    }
+  </script>
+</body>
+</html>
